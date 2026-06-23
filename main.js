@@ -23,39 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
     
     window.addEventListener('scroll', () => {
         let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Hide/Show Logic
         if (scrollTop > lastScrollTop && scrollTop > 100) {
             header.style.transform = 'translateY(-100%)';
         } else {
             header.style.transform = 'translateY(0)';
+            // Glassmorphism state
             if (scrollTop > 50) header.classList.add('scrolled');
             else header.classList.remove('scrolled');
         }
         lastScrollTop = scrollTop;
-    });
-
-    // --- Mobile Menu ---
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    if (mobileToggle) {
-        mobileToggle.onclick = () => {
-            navLinks.classList.toggle('active');
-            const icon = mobileToggle.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-xmark');
-        };
-    }
-
-    // Close menu when links are clicked
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.onclick = () => {
-            navLinks.classList.remove('active');
-            const icon = mobileToggle.querySelector('i');
-            if (icon) {
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-xmark');
-            }
-        };
-    });
+    }, { passive: true });
 
     // --- State ---
     let cart = JSON.parse(localStorage.getItem('nutraflo_cart')) || [];
@@ -71,9 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const count = cart.reduce((sum, item) => sum + item.quantity, 0);
         if (cartBadge) { cartBadge.innerText = count; cartBadge.style.display = count > 0 ? 'flex' : 'none'; }
     };
-    const playCartAnimation = () => {
-        if (cartToggle) { cartToggle.classList.remove('pulse'); void cartToggle.offsetWidth; cartToggle.classList.add('pulse'); }
-    };
     const addToCart = (productId, silent = false) => {
         if (!productId) return;
         const normalizedId = productId.toLowerCase().trim();
@@ -83,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (existing) existing.quantity += 1;
         else cart.push({ id: product.id, name: product.name, price: product.price, icon: product.icon, quantity: 1 });
         saveCart(); renderCart();
-        if (!silent) cartDrawer.classList.add('active'); else playCartAnimation();
+        if (!silent) cartDrawer.classList.add('active');
     };
     const renderCart = () => {
         cartItemsContainer.innerHTML = '';
@@ -103,12 +79,35 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // --- UI UI UI ---
-    document.getElementById('cart-toggle').onclick = () => cartDrawer.classList.add('active');
+    if (cartToggle) cartToggle.onclick = () => cartDrawer.classList.add('active');
     document.getElementById('cart-close').onclick = () => cartDrawer.classList.remove('active');
+
+    // --- Mobile Menu ---
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (mobileToggle) {
+        mobileToggle.onclick = (e) => {
+            e.preventDefault();
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        };
+    }
+
+    // Close menu when links are clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.onclick = () => {
+            navLinks.classList.remove('active');
+            const icon = mobileToggle ? mobileToggle.querySelector('i') : null;
+            if (icon) { icon.classList.add('fa-bars'); icon.classList.remove('fa-xmark'); }
+        };
+    });
 
     // --- Product Rendering ---
     const renderProducts = () => {
         const grid = document.querySelector('.products-grid');
+        if (!grid) return;
         grid.innerHTML = '';
         APP_PRODUCTS.forEach(p => {
             const card = document.createElement('div'); card.className = 'product-card';
@@ -133,22 +132,15 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
     };
-    document.querySelector('.modal-close').onclick = () => { modal.style.display = 'none'; document.body.style.overflow = 'auto'; };
-    document.getElementById('modal-add-to-bag').onclick = () => { addToCart(currentModalId); modal.style.display = 'none'; document.body.style.overflow = 'auto'; };
+    if (modal) {
+        document.querySelector('.modal-close').onclick = () => { modal.style.display = 'none'; document.body.style.overflow = 'auto'; };
+        document.getElementById('modal-add-to-bag').onclick = () => { addToCart(currentModalId); modal.style.display = 'none'; document.body.style.overflow = 'auto'; };
+    }
 
     // --- Chatbot ---
     const chatbotInput = document.getElementById('chatbot-input-field');
     const chatbotMessages = document.getElementById('chatbot-messages');
-    let chatHistory = [{
-        role: 'system', content: `You are the Nutraflo Wellness Assistant.
-        IDs: bone-joint, hair-skin-nails, male-vitality, shilajit-gummies, sleep-stress, multivitamin, fish-oil, probiotic, pms-support, melatonin, acv-moringa, glutathione.
-        
-        CRITICAL: Never mention IDs like 'melatonin' in plain text if you are using the tag.
-        Always talk naturally about the product name (e.g. "Hair, Skin & Nails").
-        Use [ACTION:ADD:id] when user says "add this".
-        Use [SUGGEST:ADD:id] when you recommend.
-        The tag will be replaced in the frontend with the product name.` }];
-
+    
     const fetchBot = async (msg) => {
         chatHistory.push({ role: 'user', content: msg });
         const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -164,24 +156,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const sugMatch = botText.match(/\[SUGGEST:ADD:(.+?)\]/);
         let sId = null;
 
-        if (actMatch) {
-            const pid = actMatch[1].trim();
-            addToCart(pid, true);
-        }
+        if (actMatch) { addToCart(actMatch[1].trim(), true); }
         if (sugMatch) sId = sugMatch[1].trim();
 
-        // REPLACEMENT LOGIC: Map the tag to the actual Product Name
+        // Replacement Logic
         let cleanText = botText;
         const replaceTag = (match, type, id) => {
             const product = APP_PRODUCTS.find(p => p.id === id.trim().toLowerCase());
             return product ? `<strong>${product.name}</strong>` : "";
         };
-
         cleanText = cleanText.replace(/\[(ACTION|SUGGEST):ADD:(.+?)\]/g, replaceTag);
 
         chatHistory.push({ role: 'assistant', content: cleanText });
         const div = document.createElement('div'); div.className = 'message bot';
-        div.innerHTML = cleanText; // Using innerHTML to support the <strong> tag
+        div.innerHTML = cleanText;
         chatbotMessages.appendChild(div);
 
         if (sId) {
@@ -194,6 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
         chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
     };
 
+    let chatHistory = [{
+        role: 'system', content: `You are the Nutraflo Wellness Assistant. Talk naturally. Use [ACTION:ADD:id] or [SUGGEST:ADD:id].` }];
+
     const handleSend = () => {
         const val = chatbotInput.value.trim();
         if (val) {
@@ -201,21 +192,40 @@ document.addEventListener('DOMContentLoaded', () => {
             chatbotMessages.appendChild(div); chatbotInput.value = ''; fetchBot(val);
         }
     };
-    chatbotInput.onkeypress = (e) => { if (e.key === 'Enter') handleSend(); };
-    document.getElementById('chatbot-send-btn').onclick = handleSend;
+
+    if (chatbotInput) {
+        chatbotInput.onkeypress = (e) => { if (e.key === 'Enter') handleSend(); };
+        document.getElementById('chatbot-send-btn').onclick = handleSend;
+    }
     
     const chatbotWindow = document.getElementById('chatbot-window');
-    document.getElementById('chatbot-toggle').onclick = () => chatbotWindow.classList.toggle('active');
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    if (chatbotToggle && chatbotWindow) {
+        chatbotToggle.onclick = () => chatbotWindow.classList.toggle('active');
+    }
     
     // NutraBot Navbar Links
     document.querySelectorAll('.nutrabot-link').forEach(link => {
         link.onclick = (e) => {
             e.preventDefault();
-            chatbotWindow.classList.add('active');
-            // Scroll to bottom of chat if opening
-            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            if (chatbotWindow) {
+                chatbotWindow.classList.add('active');
+                if (chatbotMessages) chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
         };
     });
+
+    // --- Search ---
+    const searchInput = document.getElementById('product-search');
+    if (searchInput) {
+        searchInput.oninput = (e) => {
+            const t = e.target.value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                const match = card.innerText.toLowerCase().includes(t);
+                card.style.display = match ? 'flex' : 'none';
+            });
+        };
+    }
 
     renderProducts(); renderCart(); updateCartBadge();
 });

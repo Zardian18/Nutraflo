@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutraflo | Elevate Your Wellness Flow</title>
+    <meta name="description"
+        content="Premium nutritional supplements designed for joint support, beauty, vitality, and overall wellness. Science-backed formulas for a healthier you.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container nav">
+            <div class="logo">
+                <a href="#" id="logo-link">
+                    <img src="pics/Logo.jpg" alt="Nutraflo Logo" id="logo">
+                </a>
+            </div>
+
+            <div class="nav-controls">
+                <ul class="nav-links">
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#" class="nutrabot-link">NutraBot</a></li>
+                    <li><a href="#science">Our Science</a></li>
+                    <li><a href="#wellness-journey">Benefits</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <button id="cart-toggle" class="icon-btn">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <button id="mobile-menu-toggle" class="mobile-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content animate-fade">
+                    <h1>Flow with <br><span style="color: var(--accent-color)">Nature's</span> Wisdom</h1>
+                    <p>Unlock your body's full potential with premium, science-backed supplements designed to support
+                        your journey towards optimal health.</p>
+                    <div class="hero-btns">
+                        <a href="#products" class="btn btn-primary">Shop All Products</a>
+                        <a href="#science" class="btn learn-more-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase -->
+        <section id="products" class="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Specialized Formulas</h2>
+                    <p>Discover our range of premium supplements tailored for your specific health goals.</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="product-search" placeholder="Search by name, ingredients, or benefit...">
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    <!-- Products are dynamically rendered via main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Science Section -->
+        <section id="science" class="benefits">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Nutraflo Promise</h2>
+                    <p>We combine ancient herbal wisdom with modern nutritional science.</p>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-flask-vial"></i>
+                        <h3>Pure Ingredients</h3>
+                        <p>Only the highest quality, ethically sourced ingredients make it into our formulas.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-microscope"></i>
+                        <h3>Scientifically Backed</h3>
+                        <p>Every product is formulated based on clinical research for maximum efficacy.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <h3>Quality Tested</h3>
+                        <p>Rigorous third-party testing ensures purity, potency, and safety in every batch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="wellness-journey" class="timeline">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Typical Wellness Journey</h2>
+                    <p>Healing takes time. Here's what you can expect on your Nutraflo journey.</p>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-step">
+                        <div class="step-circle">01</div>
+                        <h3>0-4 Weeks</h3>
+                        <p>Nutrient levels begin replenishing. Initial support for body functions begins.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-circle">02</div>
+                        <h3>4-12 Weeks</h3>
+                        <p>Noticeable improvements in flexibility, mood, energy, and overall radiance.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-circle">03</div>
+                        <h3>3+ Months</h3>
+                        <p>Long-term maintenance and peak wellness benefits with consistent use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close"><i class="fa-solid fa-xmark"></i></span>
+            <div class="modal-body">
+                <div class="modal-header-info">
+                    <span id="modal-tag" class="tag">Category</span>
+                    <h2 id="modal-title">Product Name</h2>
+                </div>
+                <div class="modal-grid">
+                    <div class="modal-section">
+                        <h4>Description</h4>
+                        <p id="modal-desc"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Key Ingredients</h4>
+                        <p id="modal-ingredients"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Recommended Dosage</h4>
+                        <p id="modal-dosage"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Expected Timeline</h4>
+                        <p id="modal-timeline"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-add-to-bag" class="btn btn-primary">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Side Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-content">
+            <div class="cart-header">
+                <h3>Your Bag</h3>
+                <button id="cart-close" class="close-drawer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="cart-items" class="cart-items-list">
+                <!-- Items dynamically added here -->
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span>$<span id="cart-total-amount">0.00</span></span>
+                </div>
+                <button class="btn btn-primary btn-block">Checkout Now</button>
+                <p class="cart-note">Shipping calculated at checkout.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="pics/Logo.jpg" alt="Nutraflo Logo" class="footer-logo">
+                    <p style="opacity: 0.7;">Elevating lives through science-backed nutrition and mindful wellness
+                        solutions. Join the flow to a healthier you.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#science">Our Science</a></li>
+                        <li><a href="#wellness-journey">Benefits</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.7;">Subscribe for wellness tips and
+                        early access to new releases.</p>
+                    <form style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email"
+                            style="padding: 0.8rem; border-radius: 5px; border: none; flex: 1;">
+                        <button class="btn btn-primary" style="padding: 0.8rem 1.2rem;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nutraflo Wellness. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <i class="fa-solid fa-robot"></i>
+                <div>
+                    <h4>Nutraflo Assistant</h4>
+                    <small style="opacity: 0.7;">Online | Expert Support</small>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot">
+                    Hello! Welcome to Nutraflo. How can I help you elevate your wellness today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Type your message...">
+                <button id="chatbot-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fa-solid fa-message"></i>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
